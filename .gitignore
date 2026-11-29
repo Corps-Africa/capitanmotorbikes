@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local photo uploads (dev only, no Blob token)
 /.local-uploads
+
+# python wheels
+*.whl
