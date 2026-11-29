@@ -15,6 +15,7 @@ const GROUPS: { title: string; fields: Field[] }[] = [
     fields: [
       { key: "whatsapp", label: "WhatsApp number", hint: "e.g. 024 000 0000 or +233 24 000 0000", type: "tel" },
       { key: "phone", label: "Phone number", type: "tel" },
+      { key: "phone2", label: "Second phone number (optional)", type: "tel" },
       { key: "email", label: "Email", type: "email" },
       { key: "address", label: "Address", hint: "Street or landmark, Tamale" },
       { key: "mapQuery", label: "Google Maps location", hint: "Shop address or coordinates, e.g. 9.4008,-0.8393" },

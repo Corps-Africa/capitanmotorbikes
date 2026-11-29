@@ -60,6 +60,16 @@ export function RideScene({
         ))}
       </div>
 
+      {photo && (
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[16%] bg-black/55 backdrop-blur-[2px]">
+          <div className="road-lane absolute inset-x-0 bottom-[18%] h-[3px]" />
+          <span
+            className="rider absolute bottom-[22%] h-[70%] text-white"
+            style={{ animation: "ride-across 6s linear infinite" }}
+          />
+        </div>
+      )}
+
       {!photo && (
         <div aria-hidden="true">
           <div className="absolute inset-x-0 bottom-0 h-[24%] bg-[#232323]">

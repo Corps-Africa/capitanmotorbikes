@@ -19,9 +19,24 @@ const CATEGORIES = [
   { name: "Everyday commuter", description: "Easy on fuel", sortOrder: 3 },
   { name: "Scooters", description: "Light and simple", sortOrder: 4 },
   { name: "Tricycles", description: "Carry more goods", sortOrder: 5 },
+  { name: "Electric bikes", description: "No fuel needed", sortOrder: 6 },
 ];
 
-const BRANDS = ["Haojue", "Honda", "Yamaha", "Suzuki", "Bajaj", "TVS", "Apsonic", "Royal"];
+// Sonlink, Haojin, Royal, Golden Horse and Motorking appear on Capitan's flyer and photos.
+const BRANDS = [
+  "Sonlink",
+  "Haojin",
+  "Royal",
+  "Golden Horse",
+  "Motorking",
+  "Haojue",
+  "Honda",
+  "Yamaha",
+  "Suzuki",
+  "Bajaj",
+  "TVS",
+  "Apsonic",
+];
 
 function slugify(s: string) {
   return s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

@@ -12,7 +12,7 @@ export async function SiteFooter() {
         <div className="flex flex-col gap-4">
           <Logo light />
           <p className="leading-relaxed text-[#c8c8c8]">
-            Buy, sell and swap new and used motorbikes in Tamale. Reliable bikes at fair prices.
+            We make family through business. Brand new, slightly used and Ghana used motorbikes in Tamale. Swapping allowed.
           </p>
           <div className="flex gap-2.5">
             <a
@@ -45,6 +45,7 @@ export async function SiteFooter() {
         <FooterCol title="Visit us">
           <span>{s.address}</span>
           {s.phone && <a href={telLink(s.phone)}>{s.phone}</a>}
+          {s.phone2 && <a href={telLink(s.phone2)}>{s.phone2}</a>}
           {s.email && <a href={`mailto:${s.email}`}>{s.email}</a>}
           <span>{s.hoursWeekdays}</span>
           <span>{s.hoursSunday}</span>

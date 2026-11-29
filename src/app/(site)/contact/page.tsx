@@ -22,6 +22,7 @@ export default async function ContactPage() {
       href: whatsappLink(s.whatsapp, "Hi Capitan Motorbikes, "),
     },
     s.phone && { icon: <Phone className="size-6" />, t: "Call", v: s.phone, href: telLink(s.phone) },
+    s.phone2 && { icon: <Phone className="size-6" />, t: "Call (2nd line)", v: s.phone2, href: telLink(s.phone2) },
     s.email && { icon: <Mail className="size-6" />, t: "Email", v: s.email, href: `mailto:${s.email}` },
     { icon: <FacebookIcon className="size-6" />, t: "Facebook", v: "Capitan Motorbikes", href: s.facebookUrl },
   ].filter(Boolean) as { icon: React.ReactNode; t: string; v: string; href: string }[];
@@ -39,7 +40,7 @@ export default async function ContactPage() {
       </section>
 
       <section className="container-x pt-10">
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {ways.map((w, i) => (
             <a
               key={w.t}

@@ -40,11 +40,12 @@ const SERVICES = [
   },
 ];
 
-const REASONS = [
-  { icon: Wallet, name: "Affordable prices", text: "Fair prices for every budget." },
-  { icon: Wrench, name: "Durable bikes", text: "Bikes that keep working as hard as you do." },
-  { icon: Repeat, name: "Swap-friendly", text: "Trade in your old bike towards your next one." },
-  { icon: Handshake, name: "Local & trusted", text: "Based in Tamale, serving Ghana." },
+// From Capitan's own flyer: "We deal in".
+const DEALS = [
+  { icon: ShieldCheck, name: "Brand new", text: "Fresh from the crate, still in the wrapping.", href: "/motorbikes?condition=new" },
+  { icon: Wrench, name: "Slightly used", text: "Lightly ridden bikes at lower prices.", href: "/motorbikes?condition=used" },
+  { icon: Handshake, name: "Ghana used", text: "Locally used, affordable workhorses.", href: "/motorbikes?condition=used" },
+  { icon: Repeat, name: "Swapping allowed", text: "Trade in your bike towards a better one.", href: "/sell-swap?mode=swap" },
 ];
 
 const CATEGORY_ICONS = [Bike, ShieldCheck, Truck, Sprout, Repeat, LayoutGrid];
@@ -176,18 +177,21 @@ export default async function HomePage() {
 
       {/* Why Capitan */}
       <section className="container-x pt-16">
-        <div className="reveal grid gap-6 border border-line bg-mist p-8 sm:grid-cols-2 lg:grid-cols-4">
-          {REASONS.map(({ icon: Icon, name, text }) => (
-            <div key={name} className="flex items-start gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center bg-ink text-white">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <div>
-                <p className="font-semibold">{name}</p>
-                <p className="text-[13px] text-steel">{text}</p>
-              </div>
-            </div>
-          ))}
+        <div className="reveal border border-line bg-mist p-8">
+          <h2 className="display mb-5 text-2xl">We deal in</h2>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {DEALS.map(({ icon: Icon, name, text, href }) => (
+              <Link key={name} href={href} className="group flex items-start gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center bg-ink text-white transition-transform duration-300 group-hover:-translate-x-1">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-semibold group-hover:underline">{name}</span>
+                  <span className="block text-[13px] text-steel">{text}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 

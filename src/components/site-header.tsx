@@ -24,6 +24,11 @@ export async function SiteHeader() {
                 Call {s.phone}
               </a>
             )}
+            {s.phone2 && (
+              <a href={telLink(s.phone2)} className="hover:underline">
+                {s.phone2}
+              </a>
+            )}
             {s.whatsapp && (
               <a href={wa} className="hover:underline">
                 WhatsApp {s.whatsapp}
