@@ -18,6 +18,8 @@ import { Marquee } from "@/components/marquee";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { RideScene } from "@/components/ride-scene";
 import { SectionHeading } from "@/components/section-heading";
+import { SonlinkParade } from "@/components/sonlink-parade";
+import { CATEGORY_PHOTOS } from "@/lib/sonlink-range";
 import { MapEmbed } from "@/components/map-embed";
 import { getCategories, getFeaturedBikes, getPublishedPosts, getSettings } from "@/lib/data";
 import { formatDate, paragraphs, telLink } from "@/lib/format";
@@ -64,13 +66,14 @@ export default async function HomePage() {
           name: c.name,
           sub: c.description,
           href: `/motorbikes?category=${c.slug}`,
+          photo: CATEGORY_PHOTOS[c.slug] as string | undefined,
         }))
       : [
-          { name: "New bikes", sub: "Straight from supplier", href: "/motorbikes?condition=new" },
-          { name: "Used bikes", sub: "Checked & affordable", href: "/motorbikes?condition=used" },
-          { name: "Swap deals", sub: "Trade in your bike", href: "/sell-swap" },
+          { name: "New bikes", sub: "Straight from supplier", href: "/motorbikes?condition=new", photo: undefined },
+          { name: "Used bikes", sub: "Checked & affordable", href: "/motorbikes?condition=used", photo: undefined },
+          { name: "Swap deals", sub: "Trade in your bike", href: "/sell-swap", photo: undefined },
         ];
-  shortcuts.push({ name: "All bikes", sub: "Browse everything", href: "/motorbikes" });
+  shortcuts.push({ name: "All bikes", sub: "Browse everything", href: "/motorbikes", photo: undefined });
 
   return (
     <>
@@ -124,10 +127,18 @@ export default async function HomePage() {
                 className="reveal-ride group flex flex-col items-center gap-2 border border-line p-4 text-center transition-colors hover:border-ink hover:bg-mist"
                 style={{ "--d": i } as React.CSSProperties}
               >
-                <Icon
-                  className="size-8 stroke-[1.5] transition-transform duration-300 group-hover:-translate-x-1 group-hover:-rotate-6"
-                  aria-hidden="true"
-                />
+                {c.photo ? (
+                  <span className="relative block aspect-[4/3] w-full">
+                    <Image src={c.photo} alt="" fill sizes="180px" className="wheelie object-contain" />
+                  </span>
+                ) : (
+                  <span className="flex aspect-[4/3] w-full items-center justify-center">
+                    <Icon
+                      className="size-9 stroke-[1.5] transition-transform duration-300 group-hover:-translate-x-1 group-hover:-rotate-6"
+                      aria-hidden="true"
+                    />
+                  </span>
+                )}
                 <span className="text-[15px] font-semibold">{c.name}</span>
                 {c.sub && <span className="text-xs text-steel">{c.sub}</span>}
               </Link>
@@ -153,6 +164,8 @@ export default async function HomePage() {
           </p>
         )}
       </section>
+
+      <SonlinkParade whatsapp={s.whatsapp} />
 
       {/* Services */}
       <section className="container-x pt-16">

@@ -218,3 +218,22 @@ body {
   .speed-line, .dust, .scroll-progress { display: none; }
   .reveal, .reveal-ride { animation: none !important; }
 }
+
+/* Sonlink parade: bikes face right, so the strip rides left-to-right */
+@keyframes parade {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+.parade-track { animation: parade 60s linear infinite; }
+.parade:hover .parade-track,
+.parade:focus-within .parade-track { animation-play-state: paused; }
+
+/* Wheelie: lift the front (right) wheel, pivoting on the rear wheel */
+.wheelie { transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1); transform-origin: 22% 82%; }
+.group:hover .wheelie { transform: rotate(-6deg) translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .parade { overflow-x: auto; }
+  .parade-track { animation: none !important; transform: none !important; }
+  .group:hover .wheelie { transform: none; }
+}
