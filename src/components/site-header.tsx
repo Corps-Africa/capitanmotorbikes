@@ -6,6 +6,7 @@ import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
 import { NAV_LINKS } from "./site-nav";
 import { WhatsAppIcon } from "./icons";
+import { ScrollRider } from "./scroll-rider";
 
 export async function SiteHeader() {
   const s = await getSettings();
@@ -56,6 +57,7 @@ export async function SiteHeader() {
           </div>
         </div>
       </div>
+      <ScrollRider />
     </header>
   );
 }

@@ -8,8 +8,8 @@ export function BikeCard({ bike, whatsapp }: { bike: BikeCardData; whatsapp: str
   const href = `/motorbikes/${bike.slug}`;
   const msg = `Hi Capitan, I'm interested in the ${bike.title} (${formatPrice(bike.price)}). ${siteUrl()}${href}`;
   return (
-    <article className="group flex flex-col border border-line bg-white">
-      <Link href={href} className="relative block aspect-[4/3] overflow-hidden border-b border-line">
+    <article className="group flex flex-col border border-line bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_10px_24px_rgba(0,0,0,0.12)]">
+      <Link href={href} className="speed-sweep relative block aspect-[4/3] overflow-hidden border-b border-line">
         {bike.coverUrl ? (
           <Image
             src={bike.coverUrl}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerRider } from "@/components/banner-rider";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { getSettings } from "@/lib/data";
 import { paragraphs } from "@/lib/format";
@@ -14,12 +15,13 @@ export default async function AboutPage() {
   const s = await getSettings();
   return (
     <>
-      <section className="bg-charcoal text-white">
-        <div className="container-x py-12">
-          <h1 className="display text-5xl sm:text-6xl">{s.aboutTitle}</h1>
+      <section className="relative overflow-hidden bg-charcoal text-white">
+        <BannerRider dark />
+        <div className="container-x relative py-12">
+          <h1 className="anim-rise display text-5xl sm:text-6xl">{s.aboutTitle}</h1>
         </div>
       </section>
-      <section className="container-x grid items-start gap-10 py-12 md:grid-cols-2">
+      <section className="reveal container-x grid items-start gap-10 py-12 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden">
           {s.aboutImageUrl ? (
             <Image src={s.aboutImageUrl} alt="The Capitan Motorbikes shop" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />

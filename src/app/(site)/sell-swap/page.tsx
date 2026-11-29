@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
+import { BannerRider } from "@/components/banner-rider";
+import { RidingLoader } from "@/components/riding-loader";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { SellSwapForm } from "@/components/sell-swap-form";
 import { getSettings } from "@/lib/data";
@@ -23,17 +25,22 @@ export default async function SellSwapPage({ searchParams }: { searchParams: Pro
   const s = await getSettings();
   return (
     <>
-      <section className="bg-charcoal text-white">
-        <div className="container-x flex flex-col gap-3 py-12">
-          <h1 className="display text-5xl sm:text-6xl">Sell or swap your motorbike</h1>
+      <section className="relative overflow-hidden bg-charcoal text-white">
+        <BannerRider dark />
+        <div className="container-x relative flex flex-col gap-3 py-12">
+          <h1 className="anim-rise display text-5xl sm:text-6xl">Sell or swap your motorbike</h1>
           <p className="max-w-[620px] text-[17px] leading-relaxed text-[#d4d4d4]">{s.sellSwapIntro}</p>
         </div>
       </section>
 
       <section className="container-x pt-10">
         <ol className="grid gap-4 md:grid-cols-3">
-          {STEPS.map((st) => (
-            <li key={st.n} className="flex items-start gap-3.5 border border-line p-5">
+          {STEPS.map((st, i) => (
+            <li
+              key={st.n}
+              className="reveal-ride flex items-start gap-3.5 border border-line p-5"
+              style={{ "--d": i } as React.CSSProperties}
+            >
               <span className="font-display text-4xl leading-none font-bold">{st.n}</span>
               <span className="flex flex-col gap-1">
                 <span className="font-semibold">{st.t}</span>
@@ -45,7 +52,7 @@ export default async function SellSwapPage({ searchParams }: { searchParams: Pro
       </section>
 
       <section className="container-x grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <Suspense fallback={<div className="h-[720px] animate-pulse bg-mist" />}>
+        <Suspense fallback={<RidingLoader label="Loading form…" />}>
           <FormWithParams searchParams={searchParams} whatsapp={s.whatsapp} />
         </Suspense>
         <aside className="flex flex-col gap-4">

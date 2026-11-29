@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { RidingLoader } from "@/components/riding-loader";
 import { getPostBySlug } from "@/lib/data";
 import { formatDate, paragraphs } from "@/lib/format";
 
@@ -21,7 +22,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function PostPage({ params }: Props) {
   return (
-    <Suspense fallback={<div className="container-x h-[600px] animate-pulse bg-mist" />}>
+    <Suspense fallback={<RidingLoader label="Loading post…" />}>
       <Post params={params} />
     </Suspense>
   );

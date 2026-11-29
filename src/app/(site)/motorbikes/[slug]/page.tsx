@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Check, Phone, Repeat } from "lucide-react";
+import { RidingLoader } from "@/components/riding-loader";
 import { BikeCard } from "@/components/bike-card";
 import { BikeGallery } from "@/components/bike-gallery";
 import { ContactBar } from "@/components/contact-bar";
@@ -87,7 +88,7 @@ async function BikeDetail({ params }: Props) {
             <span className="badge">{bike.condition}</span>
             <span className="badge-outline">{bike.status}</span>
           </div>
-          <h1 className="display text-5xl leading-none sm:text-[52px]">{bike.title}</h1>
+          <h1 className="anim-rise display text-5xl leading-none sm:text-[52px]">{bike.title}</h1>
           <p className="text-steel">
             {[bikeSpecLine(bike), bike.colour].filter(Boolean).join(" · ")}
           </p>
@@ -98,7 +99,7 @@ async function BikeDetail({ params }: Props) {
             </p>
           )}
           <div className="mt-2 flex flex-col gap-2.5">
-            <a href={whatsappLink(s.whatsapp, message)} className="btn-dark min-h-14 text-base">
+            <a href={whatsappLink(s.whatsapp, message)} className="group btn-dark min-h-14 text-base">
               <WhatsAppIcon /> Enquire on WhatsApp
             </a>
             <div className="flex flex-col gap-2.5 sm:flex-row">
@@ -168,8 +169,10 @@ async function BikeDetail({ params }: Props) {
             </Link>
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {similar.map((b) => (
-              <BikeCard key={b.id} bike={b} whatsapp={s.whatsapp} />
+            {similar.map((b, i) => (
+              <div key={b.id} className="reveal-ride flex [&>article]:w-full" style={{ "--d": i } as React.CSSProperties}>
+                <BikeCard bike={b} whatsapp={s.whatsapp} />
+              </div>
             ))}
           </div>
         </section>
@@ -189,13 +192,16 @@ async function BikeDetail({ params }: Props) {
 
 function DetailSkeleton() {
   return (
-    <div className="container-x grid gap-10 py-8 lg:grid-cols-[1.4fr_1fr]" aria-busy="true">
+    <div className="container-x py-8" aria-busy="true">
+      <RidingLoader label="Loading bike…" />
+      <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
       <div className="aspect-[4/3] animate-pulse bg-mist" />
       <div className="flex flex-col gap-4">
         <div className="h-12 w-3/4 animate-pulse bg-mist" />
         <div className="h-6 w-1/2 animate-pulse bg-mist" />
         <div className="h-14 w-1/3 animate-pulse bg-mist" />
         <div className="h-14 animate-pulse bg-mist" />
+      </div>
       </div>
     </div>
   );

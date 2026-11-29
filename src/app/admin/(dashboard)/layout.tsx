@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { Bike, ExternalLink, Inbox, Layers, LogOut, Newspaper, Settings, Users } from "lucide-react";
+import { RidingLoader } from "@/components/riding-loader";
 import { logout } from "@/app/actions/auth";
 import { adminNewEnquiryCount } from "@/lib/admin-data";
 
@@ -57,7 +58,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         </nav>
       </aside>
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8">
-        <Suspense fallback={<div className="h-96 animate-pulse bg-white" aria-busy="true" />}>
+        <Suspense fallback={<RidingLoader />}>
           {children}
         </Suspense>
       </main>

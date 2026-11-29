@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { SlidersHorizontal } from "lucide-react";
+import { BannerRider } from "@/components/banner-rider";
+import { RidingLoader } from "@/components/riding-loader";
 import { BikeCard } from "@/components/bike-card";
 import {
   PAGE_SIZE,
@@ -55,8 +57,9 @@ function parseFilters(sp: SP): BikeFilters {
 export default function MotorbikesPage({ searchParams }: { searchParams: Promise<SP> }) {
   return (
     <>
-      <section className="border-b border-line bg-mist">
-        <div className="container-x flex flex-col gap-2 py-9">
+      <section className="relative overflow-hidden border-b border-line bg-mist">
+        <BannerRider />
+        <div className="container-x relative flex flex-col gap-2 py-9">
           <nav aria-label="Breadcrumb" className="text-[13px] text-steel">
             <Link href="/" className="hover:underline">
               Home
@@ -256,8 +259,10 @@ async function Catalogue({ searchParams }: { searchParams: Promise<SP> }) {
 
         {items.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-            {items.map((b) => (
-              <BikeCard key={b.id} bike={b} whatsapp={s.whatsapp} />
+            {items.map((b, i) => (
+              <div key={b.id} className="reveal-ride flex [&>article]:w-full" style={{ "--d": i % 3 } as React.CSSProperties}>
+                <BikeCard bike={b} whatsapp={s.whatsapp} />
+              </div>
             ))}
           </div>
         ) : (
@@ -310,12 +315,15 @@ async function Catalogue({ searchParams }: { searchParams: Promise<SP> }) {
 
 function CatalogueSkeleton() {
   return (
-    <div className="container-x flex flex-col gap-8 py-8 lg:flex-row" aria-busy="true">
+    <div className="container-x flex flex-col gap-4 py-8" aria-busy="true">
+      <RidingLoader label="Loading bikes…" />
+      <div className="flex flex-col gap-8 lg:flex-row">
       <div className="hidden h-[520px] w-[260px] shrink-0 animate-pulse bg-mist lg:block" />
       <div className="grid flex-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {Array.from({ length: 6 }, (_, i) => (
           <div key={i} className="h-[380px] animate-pulse bg-mist" />
         ))}
+      </div>
       </div>
     </div>
   );

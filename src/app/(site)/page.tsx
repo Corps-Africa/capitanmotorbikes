@@ -14,7 +14,9 @@ import {
   Wrench,
 } from "lucide-react";
 import { BikeCard } from "@/components/bike-card";
+import { Marquee } from "@/components/marquee";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
+import { RideScene } from "@/components/ride-scene";
 import { SectionHeading } from "@/components/section-heading";
 import { MapEmbed } from "@/components/map-embed";
 import { getCategories, getFeaturedBikes, getPublishedPosts, getSettings } from "@/lib/data";
@@ -75,14 +77,27 @@ export default async function HomePage() {
       <section className="bg-charcoal text-white">
         <div className="container-x grid items-center gap-10 py-12 md:py-16 lg:grid-cols-2">
           <div className="flex flex-col gap-5">
-            <span className="text-[13px] font-semibold tracking-[0.18em] text-[#d4d4d4] uppercase">
+            <span
+              className="anim-rise text-[13px] font-semibold tracking-[0.18em] text-[#d4d4d4] uppercase"
+              style={{ "--d": 0 } as React.CSSProperties}
+            >
               {s.heroEyebrow}
             </span>
-            <h1 className="display text-5xl leading-[0.95] sm:text-6xl lg:text-[72px]">{s.heroTitle}</h1>
-            <p className="max-w-[480px] text-lg leading-relaxed text-[#d4d4d4]">{s.heroSubtitle}</p>
-            <div className="flex flex-wrap gap-3">
-              <Link href="/motorbikes" className="btn-light min-h-13 px-6 text-base">
-                Browse motorbikes <ArrowRight className="size-4" />
+            <h1
+              className="anim-rise display text-5xl leading-[0.95] sm:text-6xl lg:text-[72px]"
+              style={{ "--d": 1 } as React.CSSProperties}
+            >
+              {s.heroTitle}
+            </h1>
+            <p
+              className="anim-rise max-w-[480px] text-lg leading-relaxed text-[#d4d4d4]"
+              style={{ "--d": 2 } as React.CSSProperties}
+            >
+              {s.heroSubtitle}
+            </p>
+            <div className="anim-rise flex flex-wrap gap-3" style={{ "--d": 3 } as React.CSSProperties}>
+              <Link href="/motorbikes" className="group btn-light min-h-13 px-6 text-base">
+                Browse motorbikes <ArrowRight className="rev-arrow size-4" />
               </Link>
               <Link href="/sell-swap" className="btn-outline-light min-h-13 px-6 text-base">
                 Sell or swap your bike
@@ -90,21 +105,11 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="relative aspect-[4/3] overflow-hidden">
-            {s.heroImageUrl ? (
-              <Image
-                src={s.heroImageUrl}
-                alt="Motorbike at Capitan Motorbikes"
-                fill
-                priority
-                sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover"
-              />
-            ) : (
-              <PhotoPlaceholder dark />
-            )}
+            <RideScene photo={s.heroImageUrl || undefined} alt="Motorbike at Capitan Motorbikes" priority />
           </div>
         </div>
       </section>
+      <Marquee />
 
       {/* Category shortcuts */}
       <section className="container-x pt-10">
@@ -115,9 +120,13 @@ export default async function HomePage() {
               <Link
                 key={c.href + c.name}
                 href={c.href}
-                className="flex flex-col items-center gap-2 border border-line p-4 text-center transition-colors hover:border-ink"
+                className="reveal-ride group flex flex-col items-center gap-2 border border-line p-4 text-center transition-colors hover:border-ink hover:bg-mist"
+                style={{ "--d": i } as React.CSSProperties}
               >
-                <Icon className="size-8 stroke-[1.5]" aria-hidden="true" />
+                <Icon
+                  className="size-8 stroke-[1.5] transition-transform duration-300 group-hover:-translate-x-1 group-hover:-rotate-6"
+                  aria-hidden="true"
+                />
                 <span className="text-[15px] font-semibold">{c.name}</span>
                 {c.sub && <span className="text-xs text-steel">{c.sub}</span>}
               </Link>
@@ -131,8 +140,10 @@ export default async function HomePage() {
         <SectionHeading title="Featured motorbikes" href="/motorbikes" linkLabel="View all bikes" />
         {featured.length > 0 ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {featured.map((b) => (
-              <BikeCard key={b.id} bike={b} whatsapp={s.whatsapp} />
+            {featured.map((b, i) => (
+              <div key={b.id} className="reveal-ride flex [&>article]:w-full" style={{ "--d": i % 4 } as React.CSSProperties}>
+                <BikeCard bike={b} whatsapp={s.whatsapp} />
+              </div>
             ))}
           </div>
         ) : (
@@ -146,9 +157,16 @@ export default async function HomePage() {
       <section className="container-x pt-16">
         <SectionHeading title="What we do" />
         <div className="grid gap-5 md:grid-cols-3">
-          {SERVICES.map(({ icon: Icon, name, text }) => (
-            <div key={name} className="flex flex-col gap-3 border border-line p-6">
-              <Icon className="size-9 stroke-[1.5]" aria-hidden="true" />
+          {SERVICES.map(({ icon: Icon, name, text }, i) => (
+            <div
+              key={name}
+              className="reveal-ride group flex flex-col gap-3 border border-line p-6 transition-colors hover:border-ink"
+              style={{ "--d": i } as React.CSSProperties}
+            >
+              <Icon
+                className="size-9 stroke-[1.5] transition-transform duration-300 group-hover:-translate-x-1.5"
+                aria-hidden="true"
+              />
               <h3 className="display text-[26px]">{name}</h3>
               <p className="leading-relaxed text-[#444]">{text}</p>
             </div>
@@ -158,7 +176,7 @@ export default async function HomePage() {
 
       {/* Why Capitan */}
       <section className="container-x pt-16">
-        <div className="grid gap-6 border border-line bg-mist p-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="reveal grid gap-6 border border-line bg-mist p-8 sm:grid-cols-2 lg:grid-cols-4">
           {REASONS.map(({ icon: Icon, name, text }) => (
             <div key={name} className="flex items-start gap-3">
               <span className="flex size-10 shrink-0 items-center justify-center bg-ink text-white">
@@ -175,24 +193,24 @@ export default async function HomePage() {
 
       {/* Sell / swap CTA */}
       <section className="container-x pt-16">
-        <div className="grid items-center bg-charcoal text-white md:grid-cols-2">
+        <div className="reveal grid items-center bg-charcoal text-white md:grid-cols-2">
           <div className="relative aspect-[16/10] md:aspect-auto md:h-full md:min-h-[280px]">
-            <PhotoPlaceholder dark />
+            <RideScene riderWidth="34%" sizes="(min-width: 768px) 600px, 100vw" />
           </div>
           <div className="flex flex-col gap-4 p-8 md:p-10">
             <h2 className="display text-4xl md:text-[44px]">Got a bike to sell or swap?</h2>
             <p className="leading-relaxed text-[#d4d4d4]">
               Send us photos and a few details. We&apos;ll reply with an offer or a swap option.
             </p>
-            <Link href="/sell-swap" className="btn-light min-h-13 self-start px-6 text-base">
-              Get an offer <ArrowRight className="size-4" />
+            <Link href="/sell-swap" className="group btn-light min-h-13 self-start px-6 text-base">
+              Get an offer <ArrowRight className="rev-arrow size-4" />
             </Link>
           </div>
         </div>
       </section>
 
       {/* About */}
-      <section className="container-x grid items-center gap-10 pt-16 md:grid-cols-2">
+      <section className="reveal container-x grid items-center gap-10 pt-16 md:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden">
           {s.aboutImageUrl ? (
             <Image
@@ -226,9 +244,14 @@ export default async function HomePage() {
         <section className="container-x pt-16">
           <SectionHeading title="News & updates" href="/news" linkLabel="All posts" />
           <div className="grid gap-6 md:grid-cols-3">
-            {posts.map((p) => (
-              <Link key={p.id} href={`/news/${p.slug}`} className="group flex flex-col gap-2.5">
-                <div className="relative aspect-[16/10] overflow-hidden border border-line">
+            {posts.map((p, i) => (
+              <Link
+                key={p.id}
+                href={`/news/${p.slug}`}
+                className="reveal-ride group flex flex-col gap-2.5"
+                style={{ "--d": i } as React.CSSProperties}
+              >
+                <div className="speed-sweep relative aspect-[16/10] overflow-hidden border border-line">
                   {p.coverUrl ? (
                     <Image src={p.coverUrl} alt="" fill sizes="(min-width: 768px) 380px, 100vw" className="object-cover" />
                   ) : (
@@ -245,7 +268,7 @@ export default async function HomePage() {
       )}
 
       {/* Visit */}
-      <section className="container-x grid gap-6 py-16 lg:grid-cols-3">
+      <section className="reveal container-x grid gap-6 py-16 lg:grid-cols-3">
         <div className="min-h-[320px] border border-line lg:col-span-2">
           <MapEmbed query={s.mapQuery} />
         </div>

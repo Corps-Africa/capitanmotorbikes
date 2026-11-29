@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { BannerRider } from "@/components/banner-rider";
 import { PhotoPlaceholder } from "@/components/photo-placeholder";
 import { getPublishedPosts } from "@/lib/data";
 import { formatDate } from "@/lib/format";
@@ -14,9 +15,10 @@ export default async function NewsPage() {
   const posts = await getPublishedPosts();
   return (
     <>
-      <section className="border-b border-line bg-mist">
-        <div className="container-x py-10">
-          <h1 className="display text-5xl sm:text-[56px]">News &amp; updates</h1>
+      <section className="relative overflow-hidden border-b border-line bg-mist">
+        <BannerRider />
+        <div className="container-x relative py-10">
+          <h1 className="anim-rise display text-5xl sm:text-[56px]">News &amp; updates</h1>
         </div>
       </section>
       <section className="container-x py-10">
@@ -26,9 +28,14 @@ export default async function NewsPage() {
           </p>
         ) : (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {posts.map((p) => (
-              <Link key={p.id} href={`/news/${p.slug}`} className="group flex flex-col gap-2.5">
-                <div className="relative aspect-[16/10] overflow-hidden border border-line">
+            {posts.map((p, i) => (
+              <Link
+                key={p.id}
+                href={`/news/${p.slug}`}
+                className="reveal-ride group flex flex-col gap-2.5"
+                style={{ "--d": i % 3 } as React.CSSProperties}
+              >
+                <div className="speed-sweep relative aspect-[16/10] overflow-hidden border border-line">
                   {p.coverUrl ? (
                     <Image src={p.coverUrl} alt="" fill sizes="(min-width: 1024px) 380px, 100vw" className="object-cover" />
                   ) : (

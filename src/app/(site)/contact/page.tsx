@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Mail, Phone } from "lucide-react";
+import { BannerRider } from "@/components/banner-rider";
 import { ContactForm } from "@/components/contact-form";
 import { FacebookIcon, WhatsAppIcon } from "@/components/icons";
 import { MapEmbed } from "@/components/map-embed";
@@ -27,9 +28,10 @@ export default async function ContactPage() {
 
   return (
     <>
-      <section className="border-b border-line bg-mist">
-        <div className="container-x flex flex-col gap-2 py-10">
-          <h1 className="display text-5xl sm:text-[56px]">Contact us</h1>
+      <section className="relative overflow-hidden border-b border-line bg-mist">
+        <BannerRider />
+        <div className="container-x relative flex flex-col gap-2 py-10">
+          <h1 className="anim-rise display text-5xl sm:text-[56px]">Contact us</h1>
           <p className="text-[#444]">
             Questions about a bike, prices or swaps? The fastest way to reach us is WhatsApp.
           </p>
@@ -38,11 +40,12 @@ export default async function ContactPage() {
 
       <section className="container-x pt-10">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {ways.map((w) => (
+          {ways.map((w, i) => (
             <a
               key={w.t}
               href={w.href}
-              className="flex flex-col gap-2 border border-line p-5 transition-colors hover:border-ink"
+              className="reveal-ride flex flex-col gap-2 border border-line p-5 transition-[border-color,transform] hover:-translate-y-1 hover:border-ink"
+              style={{ "--d": i } as React.CSSProperties}
             >
               {w.icon}
               <span className="text-base font-semibold">{w.t}</span>
